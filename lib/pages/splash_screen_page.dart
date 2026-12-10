@@ -1,7 +1,24 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:repair_connect/pages/mobile_onboarding_page.dart';
 
-class SplashScreenPage extends StatelessWidget {
+class SplashScreenPage extends StatefulWidget {
   const SplashScreenPage({super.key});
+
+  @override
+  State<SplashScreenPage> createState() => _SplashScreenPageState();
+}
+
+class _SplashScreenPageState extends State<SplashScreenPage> {
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const MobilOnboardingPage()),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

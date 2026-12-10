@@ -46,7 +46,14 @@ class _LoginPageState extends State<LoginPage> {
 
   void _signIn() {
     if (!_formKey.currentState!.validate()) return;
-    widget.onSignIn?.call();
+    if (widget.onSignIn != null) {
+      widget.onSignIn!();
+      return;
+    }
+
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => const CustomerHomePage()));
   }
 
   void _selectAccount(_AccountType accountType) {
@@ -225,13 +232,7 @@ class _LoginPageState extends State<LoginPage> {
                   AppButtonWidget(
                     label: 'Sign in as $_accountName',
                     variant: AppButtonVariant.primary,
-                    onPressed: () {
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(
-                          builder: (context) => const CustomerHomePage(),
-                        ),
-                      );
-                    },
+                    onPressed: _signIn,
                     height: 44,
                     borderRadius: 9,
                   ),

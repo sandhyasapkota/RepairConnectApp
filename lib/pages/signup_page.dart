@@ -100,7 +100,7 @@ class _SignupPageState extends State<SignupPage> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pushReplacement(
+          onPressed: () => Navigator.of(context).maybePop(
             MaterialPageRoute(
               builder: (context) => const MobilOnboardingPage(),
             ),

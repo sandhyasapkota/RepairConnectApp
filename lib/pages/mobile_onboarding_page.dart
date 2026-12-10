@@ -124,7 +124,7 @@ class MobilOnboardingPage extends StatelessWidget {
                   height: 48,
                   child: FilledButton(
                     onPressed: () {
-                      Navigator.of(context).push(
+                      Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
                           builder: (context) => const SignupPage(),
                         ),
@@ -156,7 +156,7 @@ class MobilOnboardingPage extends StatelessWidget {
                   height: 48,
                   child: OutlinedButton(
                     onPressed: () {
-                      Navigator.of(context).push(
+                      Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
                           builder: (context) => const LoginPage(),
                         ),
