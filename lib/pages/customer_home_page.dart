@@ -1,6 +1,5 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:repair_connect/pages/mobile_onboarding_page.dart';
+import 'package:repair_connect/pages/mobile_onboarding1_page.dart';
 
 
 class CustomerHomePage extends StatefulWidget {
@@ -20,7 +19,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(
-              builder: (context) => const MobilOnboardingPage(),
+              builder: (context) => const MobileOnboarding1Page(),
             ),
             (route) => false,
           ),

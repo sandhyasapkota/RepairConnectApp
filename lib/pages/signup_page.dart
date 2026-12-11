@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:repair_connect/pages/login_page.dart';
-import 'package:repair_connect/pages/mobile_onboarding_page.dart';
 import 'package:repair_connect/widgets/app_button_widget.dart';
 import 'package:repair_connect/widgets/app_text_form_field_widget.dart';
 
@@ -100,11 +99,7 @@ class _SignupPageState extends State<SignupPage> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).maybePop(
-            MaterialPageRoute(
-              builder: (context) => const MobilOnboardingPage(),
-            ),
-          ),
+          onPressed: () => Navigator.of(context).maybePop(),
         ),
         title: const Text(
           'Create account',

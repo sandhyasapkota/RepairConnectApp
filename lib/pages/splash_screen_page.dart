@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:repair_connect/pages/mobile_onboarding_page.dart';
+import 'package:repair_connect/pages/mobile_onboarding1_page.dart';
 
 class SplashScreenPage extends StatefulWidget {
   const SplashScreenPage({super.key});
@@ -15,7 +15,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
     Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const MobilOnboardingPage()),
+        MaterialPageRoute(builder: (context) => const MobileOnboarding1Page()),
       );
     });
   }
