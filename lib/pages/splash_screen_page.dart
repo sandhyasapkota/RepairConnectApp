@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:repair_connect/pages/mobile_onboarding1_page.dart';
+import 'package:repair_connect/theme/theme_data.dart';
 
 class SplashScreenPage extends StatefulWidget {
   const SplashScreenPage({super.key});
@@ -23,7 +24,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0C2647),
+      backgroundColor: AppColors.splashBackground,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -40,7 +41,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                     height: 34,
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF2979FF),
+                      color: AppColors.splashBlue,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Image.asset(
@@ -52,7 +53,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                   const Text(
                     'RepairConnect',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.surface,
                       fontSize: 22,
                       fontWeight: FontWeight.w500,
                       letterSpacing: 0.2,
@@ -64,7 +65,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
               const Text(
                 'Find. Repair. Connect.',
                 style: TextStyle(
-                  color: Color(0xFFD0DDF0),
+                  color: AppColors.splashText,
                   fontSize: 16,
                   fontWeight: FontWeight.w400,
                 ),
@@ -74,7 +75,7 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
                 'Trusted hands. Local expertise.\nA better way to repair in Nepal.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Color.fromARGB(255, 118, 130, 146),
+                  color: AppColors.splashMutedText,
                   fontSize: 13.5,
                   height: 1.45,
                 ),
@@ -105,8 +106,8 @@ class _SplashScreenArt extends StatelessWidget {
             height: 256,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF102E54).withValues(alpha: 0.45),
-              border: Border.all(color: const Color(0xFF23436B), width: 1.2),
+              color: AppColors.splashRing.withValues(alpha: 0.45),
+              border: Border.all(color: AppColors.splashRingBorder, width: 1.2),
             ),
           ),
           Container(
@@ -114,8 +115,11 @@ class _SplashScreenArt extends StatelessWidget {
             height: 196,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF12335C).withValues(alpha: 0.55),
-              border: Border.all(color: const Color(0xFF284C78), width: 1.2),
+              color: AppColors.splashInnerRing.withValues(alpha: 0.55),
+              border: Border.all(
+                color: AppColors.splashInnerRingBorder,
+                width: 1.2,
+              ),
             ),
           ),
           Positioned(
@@ -125,13 +129,13 @@ class _SplashScreenArt extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFF2B415C),
+                color: AppColors.splashIconSurface,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFF3E5878), width: 1),
+                border: Border.all(color: AppColors.splashIconBorder, width: 1),
               ),
               child: const Icon(
                 Icons.smartphone_rounded,
-                color: Color(0xFFB8C7D9),
+                color: AppColors.splashIcon,
                 size: 20,
               ),
             ),
@@ -143,7 +147,7 @@ class _SplashScreenArt extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFF1B8A5A),
+                color: AppColors.success,
                 borderRadius: BorderRadius.circular(15),
                 boxShadow: [
                   BoxShadow(
@@ -155,7 +159,7 @@ class _SplashScreenArt extends StatelessWidget {
               ),
               child: const Icon(
                 Icons.verified_user_outlined,
-                color: Colors.white,
+                color: AppColors.surface,
                 size: 22,
               ),
             ),
@@ -164,17 +168,17 @@ class _SplashScreenArt extends StatelessWidget {
             width: 96,
             height: 96,
             decoration: BoxDecoration(
-              color: const Color(0xFF2979FF),
+              color: AppColors.splashBlue,
               borderRadius: BorderRadius.circular(28),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF2979FF).withValues(alpha: 0.35),
+                  color: AppColors.splashBlue.withValues(alpha: 0.35),
                   blurRadius: 24,
                   spreadRadius: 2,
                 ),
               ],
             ),
-            child: const Icon(Icons.build, color: Colors.white, size: 42),
+            child: const Icon(Icons.build, color: AppColors.surface, size: 42),
           ),
         ],
       ),

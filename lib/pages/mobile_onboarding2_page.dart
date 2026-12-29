@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:repair_connect/pages/mobile_onboarding3_page.dart';
+import 'package:repair_connect/theme/theme_data.dart';
 import 'package:repair_connect/widgets/mobile_onboarding_widgets.dart';
 
 class MobileOnboarding2Page extends StatelessWidget {
@@ -38,8 +39,14 @@ class _QuoteComparisonStory extends StatelessWidget {
           Container(
             height: 240,
             width: double.infinity,
-            color: const Color(0xFFE8F1FF),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.quoteSurface, Color(0xFFDCEAFF)],
+              ),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,29 +54,29 @@ class _QuoteComparisonStory extends StatelessWidget {
                 const Text(
                   'EXAMPLE QUOTES',
                   style: TextStyle(
-                    color: Color(0xFF2457AC),
+                    color: AppColors.quoteAccent,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 const Text(
                   'Dell Inspiron 15 · Not charging',
                   style: TextStyle(
-                    color: onboardingNavy,
+                    color: AppColors.navy,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 const _QuoteCard(
                   technician: 'Suman',
                   warranty: '30-day warranty',
                   price: 'NPR 4,500',
                   emphasizedPrice: true,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 const _QuoteCard(
                   technician: 'Another verified technician',
                   warranty: '60-day warranty',
@@ -108,13 +115,22 @@ class _QuoteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 61,
+      height: emphasizedPrice ? 72 : 61,
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: const Color(0xFFD8E4F5)),
-        borderRadius: BorderRadius.circular(12),
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.quoteBorder),
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: emphasizedPrice
+            ? const [
+                BoxShadow(
+                  color: AppColors.quoteShadow,
+                  blurRadius: 12,
+                  offset: Offset(0, 3),
+                ),
+              ]
+            : null,
       ),
       child: Row(
         children: [
@@ -127,7 +143,7 @@ class _QuoteCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: onboardingNavy,
+                    color: AppColors.navy,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     height: 1.2,
@@ -136,8 +152,10 @@ class _QuoteCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   warranty,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: onboardingSecondaryText,
+                    color: AppColors.secondaryText,
                     fontSize: 12,
                     height: 1.2,
                   ),
@@ -146,14 +164,50 @@ class _QuoteCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            price,
-            style: TextStyle(
-              color: emphasizedPrice ? const Color(0xFF2457AC) : onboardingNavy,
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
+          if (emphasizedPrice)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  price,
+                  style: const TextStyle(
+                    color: AppColors.quoteAccent,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEAF7F0),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: const Text(
+                    'BEST VALUE',
+                    style: TextStyle(
+                      color: AppColors.success,
+                      fontSize: 9,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          else
+            Text(
+              price,
+              style: const TextStyle(
+                color: AppColors.navy,
+                fontSize: 15,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
         ],
       ),
     );

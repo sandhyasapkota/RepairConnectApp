@@ -1,12 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:repair_connect/pages/login_page.dart';
+import 'package:repair_connect/theme/theme_data.dart';
 import 'package:repair_connect/widgets/app_button_widget.dart';
 import 'package:repair_connect/widgets/app_text_form_field_widget.dart';
-
-const _pageBackground = Color(0xFFF5F7FB);
-const _primaryBlue = Color(0xFF246BFD);
-const _navy = Color(0xFF102542);
-const _mutedText = Color(0xFF718096);
 
 enum UserRole { customer, technician }
 
@@ -47,7 +43,7 @@ class _SignupPageState extends State<SignupPage> {
     final isSelected = _selectedRole == role;
     return Expanded(
       child: Material(
-        color: isSelected ? const Color(0xFFEDF4FF) : Colors.white,
+        color: isSelected ? AppColors.selectedSurface : AppColors.surface,
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           borderRadius: BorderRadius.circular(10),
@@ -58,7 +54,7 @@ class _SignupPageState extends State<SignupPage> {
               child: Text(
                 label,
                 style: TextStyle(
-                  color: isSelected ? _primaryBlue : _mutedText,
+                  color: isSelected ? AppColors.primary : AppColors.mutedText,
                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                 ),
               ),
@@ -92,23 +88,13 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _pageBackground,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
-        title: const Text(
-          'Create account',
-          style: TextStyle(
-            color: _navy,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        title: const Text('Create account'),
       ),
       body: SafeArea(
         top: false,
@@ -119,14 +105,14 @@ class _SignupPageState extends State<SignupPage> {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(10),
-              decoration: const BoxDecoration(color: _pageBackground),
+              decoration: const BoxDecoration(color: AppColors.background),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
                     "Let's get connected.",
                     style: TextStyle(
-                      color: _navy,
+                      color: AppColors.navy,
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                     ),
@@ -134,13 +120,13 @@ class _SignupPageState extends State<SignupPage> {
                   const SizedBox(height: 8),
                   const Text(
                     'Join your local repair community.',
-                    style: TextStyle(color: _mutedText, fontSize: 13),
+                    style: TextStyle(color: AppColors.mutedText, fontSize: 13),
                   ),
                   const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.surface,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -212,7 +198,10 @@ class _SignupPageState extends State<SignupPage> {
                     padding: EdgeInsets.only(top: 5),
                     child: Text(
                       'Use 8+ characters with a number and a symbol.',
-                      style: TextStyle(color: _mutedText, fontSize: 11),
+                      style: TextStyle(
+                        color: AppColors.mutedText,
+                        fontSize: 11,
+                      ),
                     ),
                   ),
                   _fieldGap,
@@ -233,7 +222,7 @@ class _SignupPageState extends State<SignupPage> {
                         value: _acceptedTerms,
                         onChanged: (value) =>
                             setState(() => _acceptedTerms = value ?? false),
-                        activeColor: _primaryBlue,
+                        activeColor: AppColors.primary,
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         visualDensity: const VisualDensity(
                           horizontal: -4,
@@ -244,17 +233,20 @@ class _SignupPageState extends State<SignupPage> {
                       const Expanded(
                         child: Text.rich(
                           TextSpan(
-                            style: TextStyle(color: _mutedText, fontSize: 11),
+                            style: TextStyle(
+                              color: AppColors.mutedText,
+                              fontSize: 11,
+                            ),
                             children: [
                               TextSpan(text: 'I agree to the '),
                               TextSpan(
                                 text: 'Terms of Service',
-                                style: TextStyle(color: _primaryBlue),
+                                style: TextStyle(color: AppColors.primary),
                               ),
                               TextSpan(text: ' and '),
                               TextSpan(
                                 text: 'Privacy Policy.',
-                                style: TextStyle(color: _primaryBlue),
+                                style: TextStyle(color: AppColors.primary),
                               ),
                             ],
                           ),
@@ -273,7 +265,7 @@ class _SignupPageState extends State<SignupPage> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEDF4FF),
+                      color: AppColors.selectedSurface,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -281,7 +273,7 @@ class _SignupPageState extends State<SignupPage> {
                       children: [
                         const Icon(
                           Icons.info_outline,
-                          color: _primaryBlue,
+                          color: AppColors.primary,
                           size: 18,
                         ),
                         const SizedBox(width: 10),
@@ -291,7 +283,7 @@ class _SignupPageState extends State<SignupPage> {
                                 ? 'Joining as a technician?\nSelect Technician to add your skills, service areas and verification details.'
                                 : 'Joining as a customer?\nSelect Customer to find trusted repair services in your area.',
                             style: const TextStyle(
-                              color: _mutedText,
+                              color: AppColors.mutedText,
                               fontSize: 11,
                               height: 1.4,
                             ),
