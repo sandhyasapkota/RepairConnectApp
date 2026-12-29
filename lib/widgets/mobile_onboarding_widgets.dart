@@ -1,9 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
-const onboardingBackground = Color(0xFFF5F7FB);
-const onboardingNavy = Color(0xFF102542);
-const onboardingBlue = Color(0xFF246BFD);
-const onboardingSecondaryText = Color(0xFF65758B);
+import 'package:repair_connect/theme/theme_data.dart';
 
 class MobileOnboardingFrame extends StatelessWidget {
   const MobileOnboardingFrame({
@@ -34,7 +30,7 @@ class MobileOnboardingFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       appBar: AppBar(
         toolbarHeight: 64,
         titleSpacing: 20,
@@ -44,19 +40,9 @@ class MobileOnboardingFrame extends StatelessWidget {
             : IconButton(
                 tooltip: 'Back',
                 onPressed: onBack,
-                icon: const Icon(Icons.arrow_back, color: onboardingNavy),
+                icon: const Icon(Icons.arrow_back, color: AppColors.navy),
               ),
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        title: Text(
-          appBarTitle,
-          style: const TextStyle(
-            color: onboardingNavy,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: Text(appBarTitle),
       ),
       body: SafeArea(
         top: false,
@@ -80,7 +66,7 @@ class MobileOnboardingFrame extends StatelessWidget {
                     Text(
                       headline,
                       style: const TextStyle(
-                        color: onboardingNavy,
+                        color: AppColors.navy,
                         fontSize: 30,
                         fontWeight: FontWeight.bold,
                         height: 1.2,
@@ -90,7 +76,7 @@ class MobileOnboardingFrame extends StatelessWidget {
                     Text(
                       description,
                       style: const TextStyle(
-                        color: onboardingSecondaryText,
+                        color: AppColors.secondaryText,
                         fontSize: 14,
                         height: 1.5,
                       ),
@@ -103,8 +89,8 @@ class MobileOnboardingFrame extends StatelessWidget {
                       child: FilledButton(
                         onPressed: onPrimary,
                         style: FilledButton.styleFrom(
-                          backgroundColor: onboardingBlue,
-                          foregroundColor: Colors.white,
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: AppColors.surface,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(horizontal: 18),
                           shape: RoundedRectangleBorder(
@@ -125,9 +111,9 @@ class MobileOnboardingFrame extends StatelessWidget {
                         child: OutlinedButton(
                           onPressed: onSecondary,
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: onboardingBlue,
-                            side: const BorderSide(color: Color(0xFFE4EAF2)),
+                            backgroundColor: AppColors.surface,
+                            foregroundColor: AppColors.primary,
+                            side: const BorderSide(color: AppColors.border),
                             padding: const EdgeInsets.symmetric(horizontal: 18),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -161,13 +147,16 @@ class OnboardingBrand extends StatelessWidget {
       children: [
         Image.asset('assets/images/logo.png', width: 36, height: 36),
         const SizedBox(width: 9),
-        const Text(
-          'RepairConnect',
-          style: TextStyle(
-            color: onboardingNavy,
-            fontSize: 21,
-            fontWeight: FontWeight.bold,
-            height: 1.5,
+        const Expanded(
+          child: Text(
+            'RepairConnect',
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: AppColors.navy,
+              fontSize: 21,
+              fontWeight: FontWeight.bold,
+              height: 1.5,
+            ),
           ),
         ),
       ],
@@ -193,7 +182,9 @@ class OnboardingProgress extends StatelessWidget {
               width: index == step ? 18 : 6,
               height: 6,
               decoration: BoxDecoration(
-                color: index == step ? onboardingBlue : const Color(0xFFAAB9CD),
+                color: index == step
+                    ? AppColors.primary
+                    : AppColors.progressTrack,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -202,7 +193,7 @@ class OnboardingProgress extends StatelessWidget {
           Text(
             '$step of 3',
             style: const TextStyle(
-              color: onboardingSecondaryText,
+              color: AppColors.secondaryText,
               fontSize: 12,
               height: 1.35,
             ),
@@ -228,7 +219,7 @@ class OnboardingBenefitCaption extends StatelessWidget {
     return Container(
       height: 50,
       width: double.infinity,
-      color: onboardingNavy,
+      color: AppColors.navy,
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: Row(
         children: [
@@ -238,7 +229,7 @@ class OnboardingBenefitCaption extends StatelessWidget {
             child: Text(
               text,
               style: const TextStyle(
-                color: Colors.white,
+                color: AppColors.surface,
                 fontSize: 13,
                 height: 1,
               ),

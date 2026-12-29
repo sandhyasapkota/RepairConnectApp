@@ -2,6 +2,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:repair_connect/pages/login_page.dart';
 import 'package:repair_connect/pages/signup_page.dart';
+import 'package:repair_connect/theme/theme_data.dart';
 import 'package:repair_connect/widgets/mobile_onboarding_widgets.dart';
 
 class MobileOnboarding3Page extends StatelessWidget {
@@ -44,19 +45,25 @@ class _RepairTrackingStory extends StatelessWidget {
           Container(
             height: 240,
             width: double.infinity,
-            color: const Color(0xFFE8F1FF),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.quoteSurface, Color(0xFFDCEAFF)],
+              ),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             child: Center(
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border.all(color: const Color(0xFFE4EAF2)),
+                  color: AppColors.surface,
+                  border: Border.all(color: AppColors.border),
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: const [
                     BoxShadow(
-                      color: Color(0x05102542),
+                      color: AppColors.quoteShadow,
                       blurRadius: 16,
                       offset: Offset(0, 4),
                     ),
@@ -65,46 +72,86 @@ class _RepairTrackingStory extends StatelessWidget {
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _RepairStatusChip(),
-                    SizedBox(height: 9),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _RepairStatusChip(),
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: AppColors.selectedSurface,
+                            shape: BoxShape.circle,
+                          ),
+                          child: SizedBox(
+                            width: 36,
+                            height: 36,
+                            child: Icon(
+                              Icons.handyman_rounded,
+                              color: AppColors.primary,
+                              size: 19,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 6),
                     Text(
                       'Dell Inspiron 15',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: Color(0xFF142B49),
+                        color: AppColors.fieldText,
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
                         height: 1.4,
                       ),
                     ),
-                    SizedBox(height: 9),
+                    SizedBox(height: 6),
                     Text(
                       'Charging port replacement',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: onboardingSecondaryText,
+                        color: AppColors.secondaryText,
                         fontSize: 13,
                         height: 1.5,
                       ),
                     ),
-                    SizedBox(height: 9),
+                    SizedBox(height: 6),
                     _RepairProgressBar(),
-                    SizedBox(height: 9),
+                    SizedBox(height: 6),
                     Text(
                       'Step 5 of 6 · Repair underway',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: onboardingBlue,
+                        color: AppColors.primary,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         height: 1.5,
                       ),
                     ),
-                    SizedBox(height: 9),
-                    Text(
-                      'Estimated completion: today by 12:00',
-                      style: TextStyle(
-                        color: onboardingSecondaryText,
-                        fontSize: 13,
-                        height: 1.5,
-                      ),
+                    SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.schedule_rounded,
+                          color: AppColors.secondaryText,
+                          size: 16,
+                        ),
+                        SizedBox(width: 5),
+                        Expanded(
+                          child: Text(
+                            'Estimated completion: today by 12:00',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppColors.secondaryText,
+                              fontSize: 13,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -133,13 +180,13 @@ class _RepairStatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFEDF4FF),
+        color: AppColors.selectedSurface,
         borderRadius: BorderRadius.circular(6),
       ),
       child: const Text(
         'In progress',
         style: TextStyle(
-          color: onboardingBlue,
+          color: AppColors.primary,
           fontSize: 12,
           fontWeight: FontWeight.w600,
           height: 1.5,
@@ -162,7 +209,7 @@ class _RepairProgressBar extends StatelessWidget {
             child: Container(
               height: 6,
               decoration: BoxDecoration(
-                color: index < 5 ? onboardingBlue : const Color(0xFFE4EAF2),
+                color: index < 5 ? AppColors.primary : AppColors.border,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),

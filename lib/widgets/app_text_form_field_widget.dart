@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:repair_connect/theme/theme_data.dart';
 
 class AppTextFormFieldWidget extends StatelessWidget {
   const AppTextFormFieldWidget({
@@ -14,11 +15,11 @@ class AppTextFormFieldWidget extends StatelessWidget {
     this.height = 70,
     this.labelGap = 7,
     this.borderRadius = 8,
-    this.labelColor = const Color(0xFF142B49),
-    this.textColor = const Color(0xFF142B49),
-    this.borderColor = const Color(0xFFE4EAF2),
-    this.focusColor = const Color(0xFF246BFD),
-    this.fillColor = Colors.white,
+    this.labelColor = AppColors.fieldText,
+    this.textColor = AppColors.fieldText,
+    this.borderColor = AppColors.border,
+    this.focusColor = AppColors.primary,
+    this.fillColor = AppColors.surface,
   });
 
   final String label;

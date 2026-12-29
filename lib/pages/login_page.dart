@@ -1,14 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:repair_connect/pages/customer_home_page.dart';
+import 'package:repair_connect/pages/dashboard_page.dart';
 import 'package:repair_connect/pages/signup_page.dart';
+import 'package:repair_connect/theme/theme_data.dart';
 import 'package:repair_connect/widgets/app_button_widget.dart';
 import 'package:repair_connect/widgets/app_text_form_field_widget.dart';
-
-const _backgroundColor = Color(0xFFF5F7FB);
-const _navy = Color(0xFF102542);
-const _blue = Color(0xFF246BFD);
-const _secondaryText = Color(0xFF65758B);
-const _selectedTabColor = Color(0xFFEDF4FF);
 
 enum _AccountType { customer, technician }
 
@@ -51,9 +46,8 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (context) => const CustomerHomePage()));
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (context) => const DashboardPage()));
   }
 
   void _selectAccount(_AccountType accountType) {
@@ -78,23 +72,13 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _backgroundColor,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
         leading: IconButton(
           onPressed: widget.onBack ?? () => Navigator.of(context).maybePop(),
           icon: const Icon(Icons.arrow_back),
         ),
-        title: const Text(
-          'Sign in',
-          style: TextStyle(
-            color: _navy,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        title: const Text('Sign in'),
       ),
       body: SafeArea(
         top: false,
@@ -105,7 +89,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Container(
               width: double.infinity,
               padding: const EdgeInsets.all(10),
-              decoration: const BoxDecoration(color: _backgroundColor),
+              decoration: const BoxDecoration(color: AppColors.background),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -120,7 +104,7 @@ class _LoginPageState extends State<LoginPage> {
                       const Text(
                         'RepairConnect',
                         style: TextStyle(
-                          color: _navy,
+                          color: AppColors.navy,
                           fontSize: 21,
                           fontWeight: FontWeight.bold,
                         ),
@@ -131,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                   const Text(
                     'Welcome back.',
                     style: TextStyle(
-                      color: _navy,
+                      color: AppColors.navy,
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                     ),
@@ -139,13 +123,16 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 8),
                   const Text(
                     'Your repairs, all in one place.',
-                    style: TextStyle(color: _secondaryText, fontSize: 13),
+                    style: TextStyle(
+                      color: AppColors.secondaryText,
+                      fontSize: 13,
+                    ),
                   ),
                   _gap,
                   Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.surface,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -158,7 +145,10 @@ class _LoginPageState extends State<LoginPage> {
                   _gap,
                   Text(
                     'Signing in to your $_accountName account',
-                    style: const TextStyle(color: _secondaryText, fontSize: 13),
+                    style: const TextStyle(
+                      color: AppColors.secondaryText,
+                      fontSize: 13,
+                    ),
                   ),
                   _fieldGap,
                   AppTextFormFieldWidget(
@@ -198,7 +188,7 @@ class _LoginPageState extends State<LoginPage> {
                             Checkbox(
                               value: _rememberMe,
                               onChanged: _setRememberMe,
-                              activeColor: _secondaryText,
+                              activeColor: AppColors.secondaryText,
                               materialTapTargetSize:
                                   MaterialTapTargetSize.shrinkWrap,
                               visualDensity: const VisualDensity(
@@ -211,7 +201,9 @@ class _LoginPageState extends State<LoginPage> {
                               child: Text(
                                 'Remember me',
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(color: _secondaryText),
+                                style: TextStyle(
+                                  color: AppColors.secondaryText,
+                                ),
                               ),
                             ),
                           ],
@@ -241,20 +233,24 @@ class _LoginPageState extends State<LoginPage> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: _selectedTabColor,
+                      color: AppColors.selectedSurface,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.info_outline, color: _blue, size: 18),
+                        const Icon(
+                          Icons.info_outline,
+                          color: AppColors.primary,
+                          size: 18,
+                        ),
                         const SizedBox(width: 10),
                         const Expanded(
                           child: Text(
                             'Here to offer repairs? Choose Technician above to '
                             'access your jobs and quotations.',
                             style: TextStyle(
-                              color: _secondaryText,
+                              color: AppColors.secondaryText,
                               fontSize: 12,
                             ),
                           ),
@@ -281,7 +277,10 @@ class _LoginPageState extends State<LoginPage> {
                     child: Text(
                       'Secure access for customers and local experts.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: _secondaryText, fontSize: 12),
+                      style: TextStyle(
+                        color: AppColors.secondaryText,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 ],
@@ -298,7 +297,7 @@ class _LoginPageState extends State<LoginPage> {
 
     return Expanded(
       child: Material(
-        color: selected ? _selectedTabColor : Colors.white,
+        color: selected ? AppColors.selectedSurface : AppColors.surface,
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           borderRadius: BorderRadius.circular(10),
@@ -309,7 +308,7 @@ class _LoginPageState extends State<LoginPage> {
               child: Text(
                 title,
                 style: TextStyle(
-                  color: selected ? _blue : _secondaryText,
+                  color: selected ? AppColors.primary : AppColors.secondaryText,
                   fontSize: 13,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                 ),

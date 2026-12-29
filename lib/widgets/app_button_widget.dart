@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:repair_connect/theme/theme_data.dart';
 
 enum AppButtonVariant { primary, secondary }
 
@@ -12,8 +13,8 @@ class AppButtonWidget extends StatelessWidget {
     this.height = 48,
     this.horizontalPadding = 18,
     this.borderRadius = 10,
-    this.primaryColor = const Color(0xFF246BFD),
-    this.borderColor = const Color(0xFFE4EAF2),
+    this.primaryColor = AppColors.primary,
+    this.borderColor = AppColors.border,
   });
 
   final String label;
@@ -45,9 +46,9 @@ class AppButtonWidget extends StatelessWidget {
               onPressed: onPressed,
               style: FilledButton.styleFrom(
                 backgroundColor: primaryColor,
-                foregroundColor: Colors.white,
+                foregroundColor: AppColors.surface,
                 disabledBackgroundColor: primaryColor,
-                disabledForegroundColor: Colors.white,
+                disabledForegroundColor: AppColors.surface,
                 elevation: 0,
                 padding: padding,
                 shape: shape,
@@ -57,7 +58,7 @@ class AppButtonWidget extends StatelessWidget {
           : OutlinedButton(
               onPressed: onPressed,
               style: OutlinedButton.styleFrom(
-                backgroundColor: Colors.white,
+                backgroundColor: AppColors.surface,
                 foregroundColor: primaryColor,
                 disabledForegroundColor: primaryColor,
                 side: BorderSide(color: borderColor),
